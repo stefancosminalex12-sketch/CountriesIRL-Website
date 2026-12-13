@@ -1,148 +1,40 @@
-<!DOCTYPE html>
-<html lang="en" data-page="privacy">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <!-- Security policy (GitHub Pages sends no headers of our own): scripts, styles and pictures
-       from this site only, and the one outside connection the application form makes, to its
-       Google Apps Script inbox. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
-  <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- This page carries its own title and description, so main.js leaves the
-       head alone here (see data-page on <html>). -->
-  <title>Privacy | CountriesIRL</title>
-  <meta name="description" content="What CountriesIRL collects when you apply, and how to have it deleted.">
-  <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://countriesirl.com/privacy/">
-  <meta name="theme-color" content="#0b1723">
-
-  <!-- Square icons on the logo's white, so tabs and search results show the
-       logo on white rather than bare letters. The mark sits inside a circle,
-       since Google crops favicons round. -->
-  <link rel="icon" href="../favicon.ico?v=4" sizes="48x48">
-  <link rel="icon" href="../assets/logo/favicon.png?v=4" type="image/png" sizes="192x192">
-  <link rel="apple-touch-icon" href="../assets/logo/apple-touch-icon.png?v=3">
-  <link rel="manifest" href="../site.webmanifest">
-
-  <!-- Same cache buster as index.html — bump both together. -->
-  <link rel="stylesheet" href="../css/style.css?v=202610172330">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171917">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="description" content="What the Hardcase Studios website does with a visit. No accounts, no forms, no tracking.">
+<title>Privacy — Hardcase Studios</title>
+<link rel="canonical" href="https://countriesirl.com/privacy/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/css/style.css">
 </head>
-
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container header__inner">
-      <a class="brand" href="../">
-        <img class="brand__mark" src="../assets/logo/IRLLOGO-web.png?v=2" alt="" width="26" height="26">
-        <span class="brand__name" data-text="brand.name">CountriesIRL</span>
-      </a>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-        <span class="nav-toggle__box" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="visually-hidden">Menu</span>
-      </button>
-
-      <nav class="nav" id="primary-nav" aria-label="Primary">
-        <ul class="nav__list">
-          <li><a class="nav__link" href="../">Home</a></li>
-          <li><a class="nav__link" href="../#about">About</a></li>
-          <li><a class="nav__link" href="../#members">Members</a></li>
-          <li><a class="nav__link" href="../#community">Community</a></li>
-          <li><a class="nav__cta" href="../#join">Join</a></li>
-        </ul>
-      </nav>
-
-      <!-- The donation link, from `support` in js/config.js; hidden until it has one. -->
-      <a class="support-link" data-render="support" href="#" hidden>
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.6 1.1 5.3 3 1.7-1.9 3.2-3 5.3-3 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>
-        <span class="support-link__label" data-support-label>Support us</span>
-      </a>
-
-      <!-- The Studio: every CountriesIRL tool in one place (studio.countriesirl.com). -->
-      <a class="studio-link" href="https://studio.countriesirl.com">Studio</a>
-    </div>
-  </header>
-
-  <main id="main" tabindex="-1">
-    <section class="apply" aria-labelledby="privacy-title">
-      <div class="container">
-        <div class="apply__head">
-          <h1 id="privacy-title">Privacy</h1>
-          <p class="lead">This website doesn’t use cookies, ads or tracking. The only personal information we collect is what you send us when you apply.</p>
-        </div>
-
-        <div class="prose privacy__body">
-          <h2>When you apply</h2>
-          <p>The application form asks for your name, age and email address, your social media accounts and follower counts, and your answers about your work. You can also add your Discord username.</p>
-          <p>We use this only to review your application and to contact you about it. We don’t sell it or share it with anyone outside the CountriesIRL team.</p>
-          <p>Your answers are saved in a private Google Sheet that only the team can open, so Google stores them for us (<a href="https://policies.google.com/privacy">Google’s privacy policy</a>).</p>
-          <p>We use your answers because you asked us to consider your application. You can withdraw your application at any time by emailing us.</p>
-          <p>You need to be 16 or older to apply.</p>
-
-          <h2>Seeing or deleting your answers</h2>
-          <p>We keep an application while we review it, and a member’s for as long as they are in the network. Email <a href="mailto:countriesirlhub@gmail.com">countriesirlhub@gmail.com</a> and we will send you what we have, correct it, or delete it.</p>
-
-          <h2>Supporting us</h2>
-          <p>Donations go through Ko-fi, and payments are handled by Ko-fi and PayPal. We never see your card or bank details. Ko-fi tells us the name you donate under and any message you leave, and your email address if you choose to share it. We use these only to thank you. A donation is a gift: it doesn’t buy anything.</p>
-
-          <h2>Your rights</h2>
-          <p>You can ask us for a copy of your information, ask us to correct it or delete it, or object to how we use it. Email us and we will reply within a month. If you are unhappy with our answer, you can complain to Romania’s data protection authority, the <a href="https://www.dataprotection.ro">ANSPDCP</a>, or to the authority in your own country.</p>
-
-          <h2>Other services</h2>
-          <p>This site is hosted on GitHub Pages. GitHub keeps visitors’ IP addresses in its server logs for security (<a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub’s privacy statement</a>).</p>
-          <p>Links to Instagram, TikTok, YouTube and Discord take you to those services, which have their own privacy policies.</p>
-          <p>The <a href="https://maps.countriesirl.com">Map Editor</a> collects nothing: the maps you make stay on your device.</p>
-
-          <h2>Who runs CountriesIRL</h2>
-          <p>CountriesIRL is run from Romania. For anything about your information, write to <a href="mailto:countriesirlhub@gmail.com">countriesirlhub@gmail.com</a>.</p>
-          <p>Last updated 17 October 2026.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer__grid">
-        <div class="footer__brand">
-          <a class="brand" href="../">
-            <img class="brand__mark" src="../assets/logo/IRLLOGO-web.png?v=2" alt="" width="26" height="26">
-            <span class="brand__name" data-text="brand.name">CountriesIRL</span>
-          </a>
-          <p class="footer__note" data-text="footer.note"></p>
-        </div>
-
-        <div>
-          <h2 class="footer__col-title">Sections</h2>
-          <ul class="footer__list">
-            <li><a href="../#about">About</a></li>
-            <li><a href="../#members">Members</a></li>
-            <li><a href="../#community">Community</a></li>
-            <li><a href="https://studio.countriesirl.com">Studio</a></li>
-            <li><a href="https://maps.countriesirl.com">Map Editor</a></li>
-            <li><a href="../#join">Join</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 class="footer__col-title">Elsewhere</h2>
-          <ul class="footer__list" data-render="social"></ul>
-        </div>
-      </div>
-
-      <div class="footer__bottom">
-        <p><span data-render="year"></span> <span data-text="brand.name"></span></p>
-        <p data-render="contact"></p>
-        <p><a href="./" aria-current="page">Privacy</a></p>
-        <p hidden><a data-render="support" href="#">Support us</a></p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/config.js?v=202610172300"></script>
-  <script src="../js/main.js?v=202610172300"></script>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+<a class="brand" href="/" aria-label="Hardcase Studios home"><img class="brand-logo" src="/assets/brand/hcs-logo.png" alt="Hardcase Studios"></a>
+<button class="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle menu"><i></i><i></i></button>
+<nav class="nav" id="nav" aria-label="Main navigation"><a href="/#game">The game</a><a href="/#studio">Studio</a><a class="nav-cta" href="/#follow">Follow the work <b>↗</b></a></nav>
+</header>
+<main class="page" id="main">
+<p class="eyebrow dark"><i></i> Privacy</p>
+<h1>Privacy.</h1>
+<p>This site has no accounts and no forms. You cannot sign up, and there is nothing to send us.</p>
+<p>The site itself sets no cookies and runs no tracking. The only script writes the year in the footer and opens the menu on a small screen.</p>
+<p>GitHub Pages hosts the site and may record the IP address of a visit in its own logs.</p>
+<p>The Follow links leave this site. Instagram, YouTube, TikTok, Facebook, Reddit and X each have their own rules for what they collect.</p>
+</main>
+<footer>
+<a class="brand" href="/" aria-label="Hardcase Studios home"><img class="brand-logo" src="/assets/brand/hcs-logo.png" alt="Hardcase Studios"></a>
+<p>Hardcase Studios — independent game studio.</p>
+<nav class="foot-links" aria-label="Site"><a href="/privacy/">Privacy</a></nav>
+<small>© <span id="year"></span> Hardcase Studios</small>
+</footer>
+<script src="/js/main.js" defer></script>
 </body>
 </html>

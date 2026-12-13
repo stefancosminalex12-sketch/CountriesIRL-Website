@@ -1,9 +1,4 @@
-# robots.txt for https://countriesirl.com/
-#
-# Everything published on this site is public and may be crawled: the pages
-# themselves, and the styles, scripts, images and data files they are built from.
-# The maintainers' notes (README, CONFIG) are kept out of the published site
-# altogether by _config.yml, so there is nothing to block here.
+# Public pages may be crawled. The site address is still countriesirl.com.
 
 User-agent: *
 Allow: /

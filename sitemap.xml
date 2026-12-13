@@ -1,14 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Three pages: the home page, the application form and the privacy notice. About, Members,
-     Community and Join are sections of the home page (#about, #members, …),
-     and search engines index pages, not #fragments. The map editor lives on
-     its own subdomain, maps.countriesirl.com, which needs its own sitemap. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://countriesirl.com/</loc>
-  </url>
-  <url>
-    <loc>https://countriesirl.com/apply/</loc>
   </url>
   <url>
     <loc>https://countriesirl.com/privacy/</loc>

@@ -1,13 +1,7 @@
 # GitHub Pages build settings.
-#
-# These files are notes for whoever maintains the site, not pages for its
-# visitors. Left in, GitHub Pages publishes them anyway — CONFIG.md even
-# becomes a web page at /CONFIG.html that search engines can find — so they
-# stay in the repository and out of the published site.
+# Notes for the people who keep the site, not pages for visitors.
 exclude:
   - README.md
-  - CONFIG.md
   - LICENSE
-  - assets/members/README.md
-  # Runs in Google, not on the website.
-  - apps-script
+  - TODO.md
+  - tools

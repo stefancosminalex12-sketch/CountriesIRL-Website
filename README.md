@@ -1,16 +1,26 @@
-# Hardcase Studios
+# Hardcase Studios website
 
-Local working copy of the existing CountriesIRL-Website GitHub repository, being repurposed for the Hardcase Studios website. The original C:\dev\CountriesIRL_Website folder remains untouched.
+The public site for Hardcase Studios. It is a World War II strategy game for PC, with no name and no release date yet.
+
+The live address is still countriesirl.com. The old CountriesIRL site is on the branch `archive/countriesirl-before-replacement`.
+
+## Pages
+
+- `index.html` — home
+- `privacy/index.html` — what a visit does
+- `404.html` — missing pages
+- `assets/brand/` — logo, icons, share image
 
 ## Preview
-Static HTML, CSS, and JavaScript with no build step. From this folder, run py -m http.server 8000, then open http://localhost:8000.
 
-## Before publishing
-- Add the approved game title and premise.
-- Replace abstract showcase art with approved screenshots or trailer.
-- Add the real YouTube, social, contact, and community links.
-- Replace CNAME and update canonical, social preview, and sitemap URLs for the new domain.
-- Confirm GitHub Pages and Cloudflare DNS settings before pushing to main.
-- The showcase artwork is abstract studio art for layout only, not game footage.
+Open `index.html` in a browser, or from this folder:
 
-Brand assets supplied by the user are stored in assets/brand: hcs-logo.png, hcs-profile.png, and the X, Reddit, Facebook, and YouTube banners.
+```
+py -m http.server 8000
+```
+
+Then open http://127.0.0.1:8000/
+
+Do not push to the live site until that step is asked for.
+
+The Apache 2.0 license in `LICENSE` lets people use, copy, change and share this site, including commercially, if they keep the license and say what they changed.
