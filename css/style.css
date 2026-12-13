@@ -55,6 +55,13 @@ footer{min-height:85px;padding:20px clamp(22px,5vw,76px);display:flex;align-item
 .studio-card:before,.studio-card:after{display:none}
 .studio-card img{display:block;width:100%;height:100%;object-fit:contain}
 footer .brand-logo{height:48px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 40px;border-top:1px solid var(--line);padding-top:40px}
+.facts h3{margin:0 0 12px;font:500 clamp(28px,3vw,40px)/.95 var(--display);text-transform:uppercase}
+.facts p{margin:0;color:#3c3e36;font-size:18px;line-height:1.6}
+.studio{display:block}
+.studio-copy{max-width:42rem;padding:clamp(64px,8vw,120px) clamp(22px,8.5vw,130px)}
+.hero-foot{justify-content:flex-end}
+.dispatch[hidden]{display:none}
 .slide{height:500px;min-height:500px}
 .scene{height:100%;min-height:0}
 .slide-copy{height:100%;padding:40px 48px}
@@ -67,5 +74,6 @@ footer .brand-logo{height:48px}
 .dot:after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;border:2px solid #5c5e56;border-radius:50%;transform:translate(-50%,-50%)}
 .dot.active:after{background:var(--orange);border-color:var(--orange)}
 .arrow{width:52px;height:52px;font-size:22px}
-@media(max-width:640px){.brand-image{width:42px;height:42px}.brand-logo{height:46px}footer .brand-logo{height:42px}.hero h1{font-size:clamp(30px,8.2vw,40px)}.socials{gap:12px 18px}.slide{height:auto;min-height:0}.scene{height:260px;min-height:260px;flex:none}.slide-copy{height:300px;min-height:300px;flex:none;padding:28px 24px}.arrow{width:48px;height:48px}}
+@media(max-width:1100px){.hero{display:flex;flex-direction:column;align-items:stretch;min-height:0}.copy,.hero h1,.intro{min-width:0;max-width:100%}.hero h1{overflow-wrap:break-word}.art{max-width:min(420px,100%);align-self:center}}
+@media(max-width:640px){.brand-image{width:42px;height:42px}.brand-logo{height:46px}footer .brand-logo{height:42px}.hero{overflow:visible}.hero h1{font-size:26px;line-height:1.12;overflow-wrap:anywhere}.intro{font-size:15px;overflow-wrap:anywhere}.hero-foot{font-size:11px;letter-spacing:.04em}.socials{gap:12px 18px}.facts{grid-template-columns:1fr}.studio-copy{padding:62px 23px 72px}}
 
