@@ -83,4 +83,17 @@ footer .brand-logo{height:48px}
 .page .button{display:inline-flex;margin-top:28px}
 .foot-links{display:flex;gap:18px}
 .foot-links a{color:#fff;font-size:15px}
+.dispatch-row{display:block;padding:28px 0;border-top:1px solid var(--line)}
+.dispatch-row h2,.dispatch-row h3{margin:8px 0 10px;font:500 clamp(26px,3vw,36px)/1.05 Arial,sans-serif;text-transform:uppercase}
+.dispatch-row p{max-width:38rem;margin:0;color:#3c3e36}
+.dispatch-row a{color:inherit}
+@media(max-width:640px){.page h1{font-size:32px;overflow-wrap:anywhere}.page p,.post article{overflow-wrap:anywhere}footer{flex-wrap:wrap;row-gap:10px}footer p{flex-basis:100%}}
+.post article,.post .summary{max-width:38rem;font-size:18px;line-height:1.6}
+.post h2{margin:28px 0 8px;font:700 28px/1.2 Arial,sans-serif}
+.post ul{max-width:38rem;padding-left:1.2rem;font-size:18px;line-height:1.6}
+.post img,.yt{display:block;max-width:38rem;width:100%}
+.yt{position:relative}
+.yt span{position:absolute;left:50%;top:50%;width:68px;height:68px;border-radius:50%;background:#e53935;transform:translate(-50%,-50%)}
+.yt span:after{content:"";position:absolute;left:28px;top:22px;border-style:solid;border-width:12px 0 12px 18px;border-color:transparent transparent transparent #171917}
+@media(max-width:640px){.post article,.post .summary,.post ul,.post img,.yt{max-width:100%}}
 

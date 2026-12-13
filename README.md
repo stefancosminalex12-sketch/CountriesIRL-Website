@@ -23,4 +23,10 @@ Then open http://127.0.0.1:8000/
 
 Do not push to the live site until that step is asked for.
 
+## Add a post
+
+1. Add a Markdown file in `posts`, named with the date and a short name, such as `2026-12-14-what-we-are-making.md`. Start the name with `_` to keep it a draft.
+2. Put the title, the date and one summary line at the top, then the text.
+3. Run `node tools/build-dispatches.js`. Drafts are skipped. The home page, the list, the feed and the sitemap update from the finished posts.
+
 The Apache 2.0 license in `LICENSE` lets people use, copy, change and share this site, including commercially, if they keep the license and say what they changed.
