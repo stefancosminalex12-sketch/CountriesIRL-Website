@@ -14,25 +14,28 @@ footer{min-height:85px;padding:20px clamp(22px,5vw,76px);display:flex;align-item
 @media(max-width:640px){html{scroll-padding-top:68px}header{height:68px;padding:0 19px}.menu{width:42px;height:42px;padding:10px;display:flex;flex-direction:column;justify-content:center;gap:6px;border:1px solid #ffffff55;background:transparent}.menu i{height:1px;width:100%;background:white}.nav{position:absolute;top:67px;left:0;right:0;padding:15px 20px 22px;display:none;flex-direction:column;align-items:stretch;gap:0;background:var(--ink)}.nav.open{display:flex}.nav>a:not(.nav-cta){padding:15px 0;border-bottom:1px solid #ffffff1a}.nav-cta{margin-top:15px;text-align:center}.hero{min-height:auto;padding:68px 20px 94px;display:flex;flex-direction:column;align-items:stretch;gap:35px}.hero h1{font-size:clamp(70px,20vw,118px)}.intro{margin:24px 0;font-size:14px}.art{height:min(105vw,405px);max-width:none}.hero-foot{left:20px;right:20px;min-height:52px;font-size:7px}.hero-foot span:nth-child(2){display:none}.ticker div{min-height:42px;font-size:15px;gap:24px}section.content{padding:74px 20px}.heading{display:block;margin-bottom:32px}.heading h2,.studio-copy h2{font-size:clamp(56px,16vw,82px)}.aside{margin-top:18px;font-size:13px}.slide{display:flex;flex-direction:column}.scene{min-height:300px}.slide-copy{min-height:295px;padding:32px 24px}.slide-copy h3{font-size:52px}.controls{min-height:64px}.studio{grid-template-columns:1fr}.studio-art{padding:36px 20px}.studio-card{max-width:420px}.studio-copy{padding:62px 23px 72px}.dispatch-row{grid-template-columns:35px 1fr 20px;gap:11px}.dispatch-row h3{font-size:34px}.dispatch-row p{font-size:12px}.follow{min-height:455px;padding:78px 22px}.follow h2{font-size:clamp(65px,18vw,102px)}footer{flex-wrap:wrap;padding:22px 20px}footer p{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
 
-/* Hardcase brand pass: red, white, and charcoal. */
-:root{--paper:#fff;--light:#fff;--orange:#d5001c}
-.brand-image{width:48px;height:48px;display:block;object-fit:cover}
+/* Hardcase brand pass: red, white, and charcoal.
+   The logo file stays #D6001C. The page uses a lighter red so buttons and rules read on black. */
+:root{--paper:#fff;--light:#fff;--orange:#e53935}
+.brand-image{width:48px;height:48px;display:block;object-fit:contain}
 .hero h1{font-family:var(--body);font-size:clamp(46px,7vw,92px);font-weight:900;line-height:.98;letter-spacing:-.055em;text-transform:none;color:#fff}
 .hero h1 em{font-style:normal;color:var(--orange)}
-.art{background:#fff;padding:clamp(12px,2vw,24px)}
-.art img{display:block;width:100%;height:100%;object-fit:contain}
+.button:hover{background:#ff6b64}
+.nav>a:hover,.nav-cta b,.hero-foot a{color:var(--orange)}
+.art{background:transparent;padding:0;overflow:visible;height:auto;aspect-ratio:1}
+.art img{display:block;width:100%;height:auto;object-fit:contain}
 .ticker{background:var(--ink);color:#fff}
 .ticker b{color:var(--orange)}
-.scene.one{background:linear-gradient(140deg,#171917 0%,#d5001c 56%,#fff 56%)}
-.scene.two{background:linear-gradient(135deg,#fff 0%,#d5001c 52%,#171917 52%)}
-.scene.three{background:linear-gradient(150deg,#171917 0%,#d5001c 54%,#fff 54%)}
-.orb{background:radial-gradient(circle at 35% 31%,#fff,#d5001c 58%,#171917);box-shadow:23px 34px #17191752}
-.panel{background:linear-gradient(140deg,#fff 0 38%,#171917 38% 68%,#d5001c 68%)}
-.panel-sun{background:#d5001c}
-.star{color:#d5001c}
+.scene.one{background:linear-gradient(140deg,#171917 0%,#e53935 56%,#fff 56%)}
+.scene.two{background:linear-gradient(135deg,#fff 0%,#e53935 52%,#171917 52%)}
+.scene.three{background:linear-gradient(150deg,#171917 0%,#e53935 54%,#fff 54%)}
+.orb{background:radial-gradient(circle at 35% 31%,#fff,#e53935 58%,#171917);box-shadow:23px 34px #17191752}
+.panel{background:linear-gradient(140deg,#fff 0 38%,#171917 38% 68%,#e53935 68%)}
+.panel-sun{background:#e53935}
+.star{color:#e53935}
 .studio-art{background:#fff}
 .studio-card{background:transparent}
 .studio-card:before,.studio-card:after{display:none}
 .studio-card img{display:block;width:100%;height:100%;object-fit:contain}
-@media(max-width:640px){.brand-image{width:42px;height:42px}.hero h1{font-size:clamp(46px,12vw,66px)}}
+@media(max-width:640px){.brand-image{width:42px;height:42px}.hero h1{font-size:clamp(30px,8.2vw,40px)}}
 
