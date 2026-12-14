@@ -84,8 +84,17 @@ function webp(src, dest, width) {
   return { w, h };
 }
 
-function homeFigure(file, caption, wide, slim) {
-  return '<a class="shot" href="assets/press/built/' + esc(wide.file) + '"><img src="assets/press/built/' + esc(slim.file) + '" width="' + slim.w + '" height="' + slim.h + '" alt="' + esc(caption) + '"></a>';
+function homeSlide(shot, index) {
+  const first = index === 0;
+  return '<figure class="home-slide"' + (first ? '' : ' aria-hidden="true" inert') + '><a class="shot" href="assets/press/built/' + esc(shot.wide.file) + '"><img src="assets/press/built/' + esc(shot.slim.file) + '" width="' + shot.slim.w + '" height="' + shot.slim.h + '" alt="' + esc(shot.caption) + '" loading="' + (first ? 'eager' : 'lazy') + '"' + (first ? ' fetchpriority="high"' : '') + '></a><figcaption>' + esc(shot.caption) + '</figcaption></figure>';
+}
+
+function homeSlideshow(made) {
+  if (!made.length) return '<div id="home-slideshow" class="home-slideshow" hidden></div>';
+  const controlsHidden = made.length < 2 ? ' hidden' : '';
+  const slides = made.map(homeSlide).join("");
+  const dots = made.map((shot, index) => '<button class="dot' + (index === 0 ? ' active' : '') + '" type="button" data-slide-to="' + index + '" aria-label="Show picture ' + (index + 1) + ' of ' + made.length + '" aria-pressed="' + (index === 0) + '"></button>').join("");
+  return '<div id="home-slideshow" class="home-slideshow" role="region" aria-label="Game pictures" tabindex="0"><div class="home-slides">' + slides + '</div><div class="controls" aria-label="Slideshow controls"' + controlsHidden + '><p class="count" aria-live="polite"><span id="current">01</span><i></i><span>' + String(made.length).padStart(2, '0') + '</span></p><div class="dots" role="group" aria-label="Choose a picture">' + dots + '</div><div class="arrows"><button class="arrow prev" type="button" aria-label="Previous picture">←</button><button class="arrow next" type="button" aria-label="Next picture">→</button></div></div></div>';
 }
 
 function main() {
@@ -111,14 +120,7 @@ function main() {
   const homePath = path.join(ROOT, "index.html");
   if (fs.existsSync(homePath)) {
     let html = fs.readFileSync(homePath, "utf8");
-    const lead = made[0] ? homeFigure(made[0], made[0].caption, made[0].wide, made[0].slim) : "";
-    const grid = made.slice(1, 5).map((shot) => {
-      return '<figure>' + homeFigure(shot, shot.caption, shot.wide, shot.slim) + "<figcaption>" + esc(shot.caption) + "</figcaption></figure>";
-    }).join("");
-    html = between(html, "<!-- shots-lead -->", "<!-- /shots-lead -->", lead);
-    html = between(html, "<!-- shots-grid -->", "<!-- /shots-grid -->", grid);
-    html = setHidden(html, "shot-lead", made.length === 0);
-    html = setHidden(html, "shot-grid", made.length < 2);
+    html = between(html, "<!-- home-slideshow -->", "<!-- /home-slideshow -->", homeSlideshow(made));
     fs.writeFileSync(homePath, html);
   }
 
