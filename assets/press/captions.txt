@@ -1,4 +1,4 @@
-01-wounded-squad.png | A German squad comes down a village street under shellfire, one man already hit.
+01-wounded-squad.png | A bloodied German squad comes down a village street under shellfire.
 02-bombers.png | He 111 bombers over a village while Soviet riflemen run from the bombs.
 03-burning-street.png | German soldiers advance into the low sun past burning houses.
 04-tiger-fires.png | A Tiger fires into a house at the edge of the village.
@@ -6,4 +6,3 @@
 06-street-fight.png | Riflemen push down the street as the houses burn.
 07-dead-cattle.png | Cattle killed by shellfire in a meadow outside the village.
 08-sun-haze.png | Smoke and dust hang over the ruined street in the evening sun.
-09-broken-roof.png | A broken house and a burning T-34 after the shelling.
