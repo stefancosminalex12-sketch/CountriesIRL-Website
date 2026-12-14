@@ -71,7 +71,7 @@ function webp(src, dest, width) {
   execFileSync("ffmpeg", [
     "-y", "-i", src,
     "-vf", "scale=" + width + ":-2",
-    "-c:v", "libwebp", "-quality", "80",
+    "-c:v", "libwebp", "-q:v", "85", "-compression_level", "6",
     dest
   ], { stdio: "pipe" });
   const probe = execFileSync("ffprobe", [
