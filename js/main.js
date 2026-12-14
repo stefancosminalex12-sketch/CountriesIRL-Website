@@ -10,6 +10,11 @@
    nav.classList.remove("open");
    menu.setAttribute("aria-expanded", "false");
   });
+  document.addEventListener("keydown", (event) => {
+   if (event.key !== "Escape" || menu.getAttribute("aria-expanded") !== "true") return;
+   nav.classList.remove("open");
+   menu.setAttribute("aria-expanded", "false");
+  });
  }
  const year = document.querySelector("#year");
  if (year) year.textContent = String(new Date().getFullYear());

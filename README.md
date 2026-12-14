@@ -2,12 +2,13 @@
 
 The public site for Hardcase Studios. It is a World War II strategy game for PC, with no name and no release date yet.
 
-The live address is still countriesirl.com. The old CountriesIRL site is on the branch `archive/countriesirl-before-replacement`.
+The live address is still countriesirl.com. The old site is no longer on a GitHub branch. Its pages are still in the history of this repository. This PC still has a local copy named `archive/countriesirl-before-replacement`. Leave that copy where it is.
 
 ## Pages
 
 - `index.html` — home
 - `privacy/index.html` — what a visit does
+- `press/index.html` — facts and logos
 - `404.html` — missing pages
 - `assets/brand/` — logo, icons, share image
 

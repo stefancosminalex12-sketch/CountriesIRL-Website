@@ -24,14 +24,46 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-function inline(s) {
+function formatText(s) {
   let t = esc(s);
-  t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, href) => {
-    return '<a href="' + href + '">' + label + "</a>";
-  });
   t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   t = t.replace(/\*([^*]+)\*/g, "<em>$1</em>");
   return t;
+}
+
+function allowedHref(href) {
+  return /^(https:\/\/|http:\/\/|\/|#)/.test(href);
+}
+
+function inline(s) {
+  let out = "";
+  let i = 0;
+  while (i < s.length) {
+    const start = s.indexOf("[", i);
+    const mid = start >= 0 ? s.indexOf("](", start) : -1;
+    if (start < 0 || mid < 0) {
+      out += formatText(s.slice(i));
+      break;
+    }
+    let j = mid + 2;
+    let depth = 1;
+    while (j < s.length && depth > 0) {
+      if (s[j] === "(") depth += 1;
+      else if (s[j] === ")") depth -= 1;
+      if (depth > 0) j += 1;
+    }
+    if (depth !== 0) {
+      out += formatText(s.slice(i));
+      break;
+    }
+    out += formatText(s.slice(i, start));
+    const href = s.slice(mid + 2, j);
+    const label = formatText(s.slice(start + 1, mid));
+    if (allowedHref(href)) out += '<a href="' + esc(href) + '">' + label + "</a>";
+    else out += label;
+    i = j + 1;
+  }
+  return out;
 }
 
 function youtubeId(text) {
@@ -81,7 +113,7 @@ function renderBlocks(body, stills) {
     }
     if (lines.every((l) => /^#{1,3} /.test(l))) {
       for (const l of lines) {
-        const level = l.match(/^#+/)[0].length;
+        const level = Math.min(l.match(/^#+/)[0].length + 1, 4);
         html.push("<h" + level + ">" + inline(l.replace(/^#+\s*/, "")) + "</h" + level + ">");
       }
       continue;
@@ -101,7 +133,7 @@ function renderBlocks(body, stills) {
 }
 
 function readPost(file) {
-  const raw = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "");
+  const raw = fs.readFileSync(file, "utf8").replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
   const fm = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!fm) throw new Error(path.basename(file) + " has no title block");
   const meta = {};
@@ -115,6 +147,11 @@ function readPost(file) {
   const base = path.basename(file, ".md").replace(/^_/, "");
   const slug = base.replace(/^\d{4}-\d{2}-\d{2}-/, "");
   return { title: meta.title, date: meta.date, summary: meta.summary, image: meta.image || "", body: fm[2], slug, file };
+}
+
+function rssDate(iso) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toUTCString();
 }
 
 function prettyDate(iso) {
@@ -208,8 +245,15 @@ ${article}
 <h1>Dispatches.</h1>
 ${listItems || "<p>No notes yet.</p>"}
 </main>`;
-  fs.mkdirSync(path.join(ROOT, "dispatches"), { recursive: true });
-  fs.writeFileSync(path.join(ROOT, "dispatches", "index.html"), shell("Dispatches", "Notes from Hardcase Studios.", listMain, posts.length > 0));
+  const dispatchDir = path.join(ROOT, "dispatches");
+  fs.mkdirSync(dispatchDir, { recursive: true });
+  const keep = new Set(posts.map((p) => p.slug));
+  for (const name of fs.readdirSync(dispatchDir)) {
+    const full = path.join(dispatchDir, name);
+    if (!fs.statSync(full).isDirectory() || name === "stills" || keep.has(name)) continue;
+    fs.rmSync(full, { recursive: true });
+  }
+  fs.writeFileSync(path.join(dispatchDir, "index.html"), shell("Dispatches", "Notes from Hardcase Studios.", listMain, posts.length > 0));
 
   for (const page of pages) {
     const dir = path.join(ROOT, "dispatches", page.post.slug);
@@ -218,7 +262,8 @@ ${listItems || "<p>No notes yet.</p>"}
   }
 
   const rssItems = posts.map((p) => {
-    return `<item><title>${esc(p.title)}</title><link>${SITE}/dispatches/${esc(p.slug)}/</link><pubDate>${p.date}</pubDate><description>${esc(p.summary)}</description></item>`;
+    const link = SITE + "/dispatches/" + esc(p.slug) + "/";
+    return `<item><title>${esc(p.title)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid><pubDate>${rssDate(p.date)}</pubDate><description>${esc(p.summary)}</description></item>`;
   }).join("");
   fs.writeFileSync(
     path.join(ROOT, "dispatches", "feed.xml"),
